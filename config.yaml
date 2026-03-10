@@ -1,0 +1,21 @@
+storage:
+  data_dir: "./data"
+
+embedding:
+  provider: "openai"
+  model: "text-embedding-3-small"
+  base_url: null
+  api_key: null
+
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  base_url: null
+  api_key: null
+
+chunking:
+  chunk_size: 500
+  overlap: 50
+
+search:
+  top_k: 5
