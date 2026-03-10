@@ -26,11 +26,19 @@ def test_add_file():
 
 def test_add_directory():
     with tempfile.TemporaryDirectory() as tmpdir:
+        # Use separate dirs for data storage and test files to avoid scanning ChromaDB files
+        data_dir = os.path.join(tmpdir, "data")
+        docs_dir = os.path.join(tmpdir, "docs")
+        os.makedirs(docs_dir)
         for name in ["a.md", "b.txt"]:
-            with open(os.path.join(tmpdir, name), "w") as f:
+            with open(os.path.join(docs_dir, name), "w") as f:
                 f.write(f"Content of {name}")
-        mgr = _make_manager(tmpdir)
-        docs = mgr.add_directory(tmpdir)
+        config = Config()
+        config.storage.data_dir = data_dir
+        config.chunking.chunk_size = 50
+        config.chunking.overlap = 10
+        mgr = DocumentManager(config, embedding_provider=FakeEmbedding())
+        docs = mgr.add_directory(docs_dir)
         assert len(docs) == 2
 
 def test_delete():
